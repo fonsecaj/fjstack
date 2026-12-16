@@ -1,0 +1,13 @@
+{
+  "name": "fjstack",
+  "owner": {
+    "name": "Jordan Fonseca"
+  },
+  "plugins": [
+    {
+      "name": "fjstack",
+      "source": "./",
+      "description": "Jordan's way of working with agents: prove the task with a command before any change, verify one change at a time, let a fresh agent try to break the result, and hand the human decisions instead of code."
+    }
+  ]
+}

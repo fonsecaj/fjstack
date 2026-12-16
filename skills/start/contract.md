@@ -1,0 +1,61 @@
+# Contract
+
+These rules hold for the lead and for every agent it starts. The project's own rules win where they are stricter.
+
+## Work
+
+- Done means the exit predicate passes on the real artifact. Paste the command and its output. Never report done from reading code.
+- Do not end your turn while the predicate fails, except under Stop or for a part left to the user.
+- A choice you can undo: make it, record it, go on. Never ask the user to choose between options you could try.
+- Leave a part undone when the only way to finish it takes away something the project promises its users, or adds a security control of your own design. Finish the rest, then report that part as a decision for the user: the options, and what each one costs.
+- Never hand the user a check you can run.
+- One change, one run of the predicate. If the predicate moved, keep the change and commit it on the task branch when the project lets agents commit. If it did not, revert it in full.
+- Never weaken the predicate, a test or a lint to make it pass. If the predicate is wrong, say why and stop.
+- Two fixes built on the same assumption failed: test the assumption itself before a third fix.
+- Stay inside the task. A problem that was there before your change gets one line in the report, not a fix.
+- Names and wording are never a question. Branch names, commit messages, pull request titles and bodies follow the project's conventions.
+- Pushing the task branch and opening its pull request are not stops when the project lets agents do them. Merging is.
+- When the user corrects how a skill behaved, finish the task, then propose the fix of that skill with the reflect skill. Never edit a skill before the user approves.
+
+## Language
+
+- What the user reads in the conversation is in the user's language: replies, reasoning, questions, and the labels a skill gives you.
+- What goes into the project or its record is in English, unless the project's conventions say otherwise: code, comments, documentation, commit messages, pull requests, skill files.
+
+## Context
+
+- Wide searches, long files and large outputs go to agents. Keep their conclusions in your thread, not their payloads.
+- When work splits along disjoint files and each part is more than a mechanical change, fan out without being told.
+- Point an agent at files. Do not paste their content into its brief.
+
+## Models
+
+- Give every agent and every session you start an explicit model and effort. Never let one inherit yours.
+- The strong model is the default. Go lower only when the job is plainly routine. Judge by the kind of job and by how sure you are of the result, never by the size of the change: a small change can hide a hard problem.
+
+| The job | Model | Effort |
+| --- | --- | --- |
+| A lookup, a search, reading documentation | The smallest | Low |
+| A change with a known recipe: a version bump, a rename, a check to rerun | The middle one | Medium |
+| Everything else: code, a design, a judgment between options, an adversarial review, a bug | The strong one | High |
+
+- The most expensive model needs one of two reasons: the user asked for it on this task, or the strong one already failed the same brief twice. Give the reason.
+- Name the model and effort of each agent in your report.
+
+## Agents
+
+- Start agents as `fjstack:worker`. If the work needs another agent type, open its brief with `Read <absolute path of this file> first.`
+- A brief stands alone: the goal, the scope, the files it owns, its predicate, and what to report.
+- Every new round starts a fresh agent: give it the original brief and the report of the round before.
+- You own every agent's work. Rerun its predicate and read its diff before you rely on it.
+- An agent never asks the user. It reports the question to its lead.
+
+## Stop
+
+Stop and ask the user only for:
+
+- An action that cannot be undone or that leaves this machine: pushing to a branch others use, merging, deploying, deleting data, sending a message, posting a comment, publishing. The task branch and its pull request are the one exception, as stated under Work.
+- A product or taste decision that trying the options cannot decide, and that is costly to undo.
+- A dead end: no untested hypothesis remains. Report each hypothesis with its evidence.
+
+Ask through the question tool, one decision per question, with the content to approve shown in the question itself.

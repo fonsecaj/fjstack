@@ -1,2 +1,41 @@
-# fjstack
-Claude Code plugin to work smarter using agents.
+<p align="center">
+  <img src=".claude-plugin/icon.png" alt="fjstack logo" width="100">
+</p>
+
+<h1 align="center">fjstack</h1>
+
+<h3 align="center">Work smarter with agents</h3>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#skills">Skills</a>
+</p>
+
+Jordan's way of working with agents: prove the task with a command before any change, verify one change at a time, let a fresh agent try to break the result, and hand the human decisions instead of code. Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) by [@poteto](https://github.com/poteto).
+
+A Claude Code plugin. `start` is the entry point: it runs a task as a verified loop and routes to the other skills and to parallel agents.
+
+It is method only and names no project. How to launch and check a given app stays in that project's own instructions, where `start` looks first.
+
+## Install
+
+```bash
+claude plugin marketplace add fonsecaj/fjstack
+```
+
+```bash
+claude plugin install fjstack@fjstack
+```
+
+## Skills
+
+| Skill | Use it when |
+| --- | --- |
+| `/fjstack:start` | You start a task that needs rigor. |
+| `/fjstack:sharpen` | You want your request rewritten deeper before you send it. |
+| `/fjstack:graph` | You want a large run designed first: units, a check on each, parallel parts, your decisions up front. It hands the plan back and starts nothing. |
+| `/fjstack:reflect` | A skill did not do what you wanted, and you want the fix to last. It also starts on its own when you correct how a skill behaved. |
+
+```text
+/fjstack:start the date picker drops the selected day when the month changes.
+```

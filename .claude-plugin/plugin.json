@@ -1,0 +1,15 @@
+{
+  "name": "fjstack",
+  "description": "Jordan's way of working with agents: prove the task with a command before any change, verify one change at a time, let a fresh agent try to break the result, and hand the human decisions instead of code.",
+  "author": {
+    "name": "Jordan Fonseca"
+  },
+  "keywords": [
+    "agents",
+    "subagents",
+    "workflow",
+    "verification"
+  ],
+  "repository": "https://github.com/fonsecaj/fjstack",
+  "license": "MIT"
+}
