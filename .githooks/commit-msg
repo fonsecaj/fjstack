@@ -1,0 +1,9 @@
+#!/bin/sh
+header=$(sed -n 1p "$1")
+types='feat|fix|docs|refactor|test|chore|ci|revert'
+if [ ${#header} -gt 72 ] || ! printf '%s' "$header" |
+  grep -Eq "^($types)(\([a-z0-9-]+\))?!?: [a-z0-9].*[^.]$"
+then
+  echo "commit-msg: expected 'type(scope): subject', see CLAUDE.md" >&2
+  exit 1
+fi
