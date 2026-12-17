@@ -29,8 +29,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/start/shapes/fan-out.md` before a fan-out or 
 
 | The change | Challengers |
 | --- | --- |
-| Mechanical only: a version, a rename, a moved file | None |
-| New logic | One |
+| Nothing the code returns, writes or displays changes: a version, a moved file, an internal rename | None |
+| New logic, or a change in what the code returns, writes or displays | One |
 | Sensitive (security, money, lost data), wide, or relied on by other parts | Two or three |
 
 Each one is a fresh `fjstack:worker` given the goal, the diff, the predicate and this brief:
@@ -44,5 +44,6 @@ Two or three start in one message, each brief opening with its own angle (the go
 - **Goal.** The sentence from Frame.
 - **Predicate.** The command, with its output before and now, pasted.
 - **Changed.** What is different for the user of this code.
+- **Challenged.** Each challenger with what it ran and what survived, or the table row that gives none.
 - **Decisions.** What waits on the user, then what you assumed, each with its cost to undo.
 - **Not verified.** What the predicate does not cover.
