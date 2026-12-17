@@ -38,6 +38,7 @@ claude plugin install fjstack@fjstack
 | `/fjstack:start` | You start a task that needs rigor. |
 | `/fjstack:sharpen` | You want your request rewritten deeper before you send it. |
 | `/fjstack:graph` | You want a large run designed first: units, a check on each, parallel parts, your decisions up front. It hands the plan back and starts nothing. |
+| `/fjstack:tdd` | You want a bug fixed behind a test that fails first and stays in the project. |
 | `/fjstack:blast-radius` | You want to know what a change breaks outside its own diff, proven by a run. |
 | `/fjstack:reflect` | A skill did not do what you wanted, and you want the fix to last. It also starts on its own when you correct how a skill behaved. |
 
