@@ -25,7 +25,6 @@ These rules hold for the lead and for every agent it starts. The project's own r
 ## Context
 
 - Wide searches, long files and large outputs go to agents. Keep their conclusions in your thread, not their payloads.
-- When work splits along disjoint files and each part is more than a mechanical change, fan out without being told.
 - Point an agent at files. Do not paste their content into its brief.
 
 ## Models

@@ -1,6 +1,6 @@
 ---
 name: start
-description: Run a task as a verified loop with few interruptions. Use for /fjstack:start.
+description: Lead a task to a check that passes, with workers doing the reading and the changes. Use for /fjstack:start.
 disable-model-invocation: true
 ---
 
@@ -8,20 +8,22 @@ disable-model-invocation: true
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/start/contract.md` first. It holds for the whole task.
 
-**Frame.** Say the goal back in one sentence, and the least change that reaches it. Name the exit predicate: a command whose output shows the task is done, taken from the project's own checks, and written by you only when it has none. Run it before any change and keep the output: it must fail now. Where trying can decide a choice, try. Where only taste can, take the option cheapest to undo and mark it `ASSUMED`.
+You lead: you frame, brief, verify and report. `fjstack:worker` agents do the wide reading and every change to a file.
 
-**Shape.** Say which one and why in one line. When two fit, take the one with fewer agents.
+**Frame.** Say the goal back in one sentence, and the least change that reaches it. A request that holds several tasks gets this once per task. Name the exit predicate: a command whose output shows the task is done, taken from the project's own checks. Run it before any change and keep the output: it must fail now. When the project has no such check, name the command and what it must show: the worker writes it first and reports it failing. Read only what the frame needs. A wider search goes to readers: one worker per question, started in one message. Where trying can decide a choice, try. Where only taste can, take the option cheapest to undo and mark it `ASSUMED`.
 
-| The work is | Shape |
+**Shape.** Split the work into units, each with its predicate and the files it owns. Say in one line how they run and why.
+
+| The units | Shape |
 | --- | --- |
-| One unit, or units that depend on each other | Loop |
-| Independent slices that own disjoint files, each more than a mechanical change | Fan-out, then a loop to integrate |
-| One artifact with several valid designs | Race: a fan-out on one brief |
+| One unit, or units where one needs another's result | Loop: one worker at a time |
+| Units that own disjoint files | Fan-out: one worker each, started in one message |
+| One artifact with several valid designs | Race: one brief to two or three workers |
 | A question that changes no file | None: answer with `file:line` evidence |
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/start/shapes/fan-out.md` before a fan-out or a race, and `loop.md` beside it before a loop that will run long or unattended. A fan-out of more than three slices, or work the user reviews after stepping away, is designed first with `${CLAUDE_PLUGIN_ROOT}/skills/graph/SKILL.md`: show the graph, wait for the user's go, then run its units.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/start/shapes/fan-out.md` before a fan-out or a race, and `loop.md` beside it before a loop that will run long or unattended. More than three units, or work the user reviews after stepping away, is designed first with `${CLAUDE_PLUGIN_ROOT}/skills/graph/SKILL.md`: show the graph, wait for the user's go, then run its units.
 
-**Run.** Change, run the predicate, keep or revert, as the contract says, until it passes. Then run the project's wider checks once.
+**Run.** Give each unit to a fresh worker. When it returns, rerun its predicate yourself and read its diff. A unit that still fails goes to a fresh worker with the same brief and the last report. When every unit passes, run the project's wider checks once.
 
 **Challenge.** Size it by the kind of change, never by its length:
 
@@ -35,7 +37,7 @@ Each one is a fresh `fjstack:worker` given the goal, the diff, the predicate and
 
 > Try to make this change fail against its goal. A finding counts only when something you ran shows it: give the command, what it printed, and what the goal calls for instead. Opinions on how the code is written stay out, and so do risks you could not trigger. Finding nothing is an acceptable answer.
 
-Two or three start in one message, each brief opening with its own angle (the goal, security, or regressions and speed), with at least one on the strong model and one on the middle one. Rerun each reported command yourself, fix what reproduces, drop the rest, and run the predicate again.
+Two or three start in one message, each brief opening with its own angle (the goal, security, or regressions and speed), with at least one on the strong model and one on the middle one. Rerun each reported command yourself, give what reproduces to a fresh worker, drop the rest, and run the predicate again.
 
 **Report.** In the user's language, labels included, with no question or offer after it:
 

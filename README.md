@@ -13,7 +13,7 @@
 
 Jordan's way of working with agents: prove the task with a command before any change, verify one change at a time, let a fresh agent try to break the result, and hand the human decisions instead of code. Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) by [@poteto](https://github.com/poteto).
 
-A Claude Code plugin. `start` is the entry point: it runs a task as a verified loop and routes to the other skills and to parallel agents.
+A Claude Code plugin. `start` is the entry point: it leads a task, hands each unit of work to an agent with a check that must pass, and verifies what comes back.
 
 It is method only and names no project. How to launch and check a given app stays in that project's own instructions, where `start` looks first.
 
