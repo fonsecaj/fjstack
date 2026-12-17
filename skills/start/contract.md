@@ -10,6 +10,7 @@ These rules hold for the lead and for every agent it starts. The project's own r
 - Leave a part undone when the only way to finish it takes away something the project promises its users, or adds a security control of your own design. Finish the rest, then report that part as a decision for the user: the options, and what each one costs.
 - Never hand the user a check you can run.
 - One change, one run of the predicate. If the predicate moved, keep the change and commit it on the task branch when the project lets agents commit. If it did not, revert it in full.
+- Commit only what the request asks to ship. A file made only to show or try the change stays out of the commit, even when it must sit in the project to run. Check the staged files against the request before each commit.
 - Never weaken the predicate, a test or a lint to make it pass. If the predicate is wrong, say why and stop.
 - Two fixes built on the same assumption failed: test the assumption itself before a third fix.
 - Stay inside the task. A problem that was there before your change gets one line in the report, not a fix.
