@@ -17,7 +17,7 @@ You lead: you frame, brief, verify and report. `fjstack:worker` agents do the wi
 | The units | Shape |
 | --- | --- |
 | One unit, or units where one needs another's result | Loop: one worker at a time |
-| Units that own disjoint files | Fan-out: one worker each, started in one message |
+| Units that own disjoint files | Fan-out: call the Workflow tool with one script for the run. `/fjstack:start` is the user's opt-in to it |
 | One artifact with several valid designs | Race: one brief to two or three workers |
 | A question that changes no file | None: answer with `file:line` evidence |
 
