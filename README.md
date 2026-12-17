@@ -4,6 +4,10 @@
 
 <h1 align="center">fjstack</h1>
 
+<p align="center">
+  <sub><i>[ˌɛf.dʒeɪˈstæk]</i></sub>
+</p>
+
 <h3 align="center">Work smarter with agents</h3>
 
 <p align="center">
