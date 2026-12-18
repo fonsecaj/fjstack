@@ -40,6 +40,7 @@ claude plugin install fjstack@fjstack
 | `/fjstack:graph` | You want a large run designed first: units, a check on each, parallel parts, your decisions up front. It hands the plan back and starts nothing. |
 | `/fjstack:architect` | You want two shapes for a change, its types, signatures and module boundaries, and one picked before any code. |
 | `/fjstack:tdd` | You want a bug fixed behind a test that fails first and stays in the project. |
+| `/fjstack:unslop-prose` | You want the AI tells out of a text written for a person, with its facts kept, in English or French. |
 | `/fjstack:unslop-code` | You want the AI slop out of the code a branch adds before you open it for review, with behavior unchanged. |
 | `/fjstack:why` | You want to know why code is the way it is, from its commits and discussions, with inferences marked. |
 | `/fjstack:interrogate` | You want adversaries to break a change or a design, and only the findings a run proves. |

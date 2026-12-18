@@ -3,7 +3,7 @@
 These rules hold for a new skill and for a change to an existing one. Follow the `skill-creator` skill for the process: test cases first, a run with and without the skill, then one change and one measure. Where it and these rules disagree, these rules win.
 
 - **Concise.** A sentence stays only if an agent would act differently without it. Delete before adding. There is no length to reach or to stay under: a skill can be two lines.
-- **Plain.** One idea per sentence, active voice, the plain word, one name per thing. No filler, no stacked hedges, no "not just X but Y", no dash used as a connector, and no sentence that would fit another project's docs as it stands.
+- **Plain.** Follow `skills/unslop-prose/SKILL.md`.
 - **Split.** What only some runs need goes in a file beside the skill, with a line in the skill saying when to read it.
 - **Form.** One opening line says what the skill does and what it leaves alone. A skill with steps names them in bold, a short paragraph each, with the reply format last. No sub-headings.
 - **Reasons.** Give one only where the rule would be misapplied without it.
@@ -23,6 +23,6 @@ These rules hold for a new skill and for a change to an existing one. Follow the
 Every commit follows Conventional Commits: `type(scope): subject`.
 
 - **Type.** `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci` or `revert`.
-- **Scope.** The skill or area the change touches: `start`, `graph`, `sharpen`, `tdd`, `architect`, `interrogate`, `why`, `unslop-code`, `blast-radius`, `benchmark-checklist`, `reflect`, `worker`. Leave it out when the change spans several.
+- **Scope.** The skill or area the change touches: `start`, `graph`, `sharpen`, `tdd`, `architect`, `interrogate`, `why`, `unslop-code`, `unslop-prose`, `blast-radius`, `benchmark-checklist`, `reflect`, `worker`. Leave it out when the change spans several.
 - **Subject.** Lower case first, imperative, no final period. The whole line is 72 characters at most.
 - **Hook.** Run `git config core.hooksPath .githooks` once per clone: the hook refuses any other message.
