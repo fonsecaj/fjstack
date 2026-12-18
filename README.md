@@ -48,6 +48,7 @@ claude plugin install fjstack@fjstack
 | `/fjstack:interrogate` | You want adversaries to break a change or a design, and only the findings a run proves. |
 | `/fjstack:blast-radius` | You want to know what a change breaks outside its own diff, proven by a run. |
 | `/fjstack:benchmark-checklist` | You have a performance number and want it vetted before you report it or act on it. |
+| `/fjstack:no-prose` | You want the text written for agents in a repository cut down: each rule a check can enforce becomes that check, and what restates the code goes. |
 | `/fjstack:reflect` | A skill did not do what you wanted, and you want the fix to last. It also starts on its own when you correct how a skill behaved. |
 
 ```text
