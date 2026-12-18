@@ -18,6 +18,7 @@ In every file this skill points to, `CLAUDE_PLUGIN_ROOT` is `${CLAUDE_PLUGIN_ROO
 | Slow: the code does what it should, but takes too long or uses too much | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/perf-issue.md` |
 | A question: the user wants to know, not to change | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/investigation.md` |
 | A skill to write or change | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/authoring-a-skill.md` |
+| Disk space to free, or worktrees to prune | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/worktree-cleanup.md` |
 
 You lead: you frame, brief, verify and report. `fjstack:worker` agents do the wide reading and every change to a file.
 
