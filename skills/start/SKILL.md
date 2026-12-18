@@ -14,6 +14,7 @@ In every file this skill points to, `CLAUDE_PLUGIN_ROOT` is `${CLAUDE_PLUGIN_ROO
 
 | The task | Playbook |
 | --- | --- |
+| A feature: the code should do something it does not do yet | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/feature.md` |
 | A bug: the code does what it should not | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/bug-fix.md` |
 | Slow: the code does what it should, but takes too long or uses too much | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/perf-issue.md` |
 | A question: the user wants to know, not to change | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/investigation.md` |
