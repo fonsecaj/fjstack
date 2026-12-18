@@ -1,14 +1,9 @@
 # Writing a skill
 
-These rules hold for a new skill and for a change to an existing one. Follow the `skill-creator` skill for the process: test cases first, a run with and without the skill, then one change and one measure. Where it and these rules disagree, these rules win.
+Follow `skills/start/playbooks/authoring-a-skill.md`. In this repository, these rules add to it:
 
-- **Concise.** A sentence stays only if an agent would act differently without it. Delete before adding. There is no length to reach or to stay under: a skill can be two lines.
-- **Plain.** Follow `skills/unslop-prose/SKILL.md`.
-- **Split.** What only some runs need goes in a file beside the skill, with a line in the skill saying when to read it.
-- **Form.** One opening line says what the skill does and what it leaves alone. A skill with steps names them in bold, a short paragraph each, with the reply format last. No sub-headings.
-- **Reasons.** Give one only where the rule would be misapplied without it.
 - **Repeats.** What `skills/start/contract.md` says is not said again in a skill.
-- **Cases.** Every skill has a case in `evals/`, named after it. The folder is local and not committed. Write a case's graders before the change, and run it with `claude plugin eval . --case '<skill>-*' --no-publish`.
+- **Cases.** Every skill has a case in `evals/`, named after it. The folder is local and not committed. Run it with `claude plugin eval . --case '<skill>-*' --no-publish`, on Haiku and Sonnet.
   - A principle is proven by a pair of cases, one that reads it through `append_system_prompt` and one that does not, on Haiku and Sonnet. A rule with no effect is cut.
   - A playbook reaches another file only through a line the lead acts on, or puts in a worker brief: a bare pointer is not read. Such a line stays when a case through `start` shows the file read and an effect.
   - On macOS, git fails inside `claude plugin eval` (anthropics/claude-code#108887): run the cases through `evals/eval.sh`, which takes the same arguments.
