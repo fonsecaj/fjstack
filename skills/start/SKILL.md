@@ -33,7 +33,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/start/shapes/fan-out.md` before a fan-out or 
 
 **Run.** Give each unit to a fresh worker. When it returns, rerun its predicate yourself and read its diff. A unit that still fails goes to a fresh worker with the same brief and the last report. When every unit passes, run the project's wider checks once.
 
-**Challenge.** Size it by the kind of change, never by its length:
+**Challenge.** Size it by the kind of change, never by its length. Your own probes never replace a challenger:
 
 | The change | Challengers |
 | --- | --- |
