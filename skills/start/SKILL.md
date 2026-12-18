@@ -15,6 +15,7 @@ In every file this skill points to, `CLAUDE_PLUGIN_ROOT` is `${CLAUDE_PLUGIN_ROO
 | The task | Playbook |
 | --- | --- |
 | A bug: the code does what it should not | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/bug-fix.md` |
+| Slow: the code does what it should, but takes too long or uses too much | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/perf-issue.md` |
 
 You lead: you frame, brief, verify and report. `fjstack:worker` agents do the wide reading and every change to a file.
 
