@@ -10,7 +10,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/start/contract.md` first. It holds for the wh
 
 In every file this skill points to, `CLAUDE_PLUGIN_ROOT` is `${CLAUDE_PLUGIN_ROOT}`.
 
-**Playbook.** Match the task to a row, read its file, and copy its steps into your task list, then Challenge and Report, before any work. They take the place of Frame, Shape and Run. A task no row fits follows the steps below alone.
+**Playbook.** Match the task to a row and read its file before any work. Its numbered steps replace Frame, Shape and Run: run them in order, each finished before the next, and skip none because the loop below would go another way. What a step says to write, write before the next step starts. Then Challenge and Report. A task no row fits follows the steps below alone.
 
 | The task | Playbook |
 | --- | --- |
@@ -50,6 +50,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/interrogate/SKILL.md` and follow it on the di
 **Report.** In the user's language, labels included, with no question or offer after it:
 
 - **Goal.** The sentence from Frame.
+- **Steps.** With a playbook, each of its steps with what it produced, or why it did not run.
 - **Predicate.** The command, with its output before and now, pasted.
 - **Changed.** What is different for the user of this code.
 - **Challenged.** Each challenger with what it ran and what survived, or the table row that gives none.
