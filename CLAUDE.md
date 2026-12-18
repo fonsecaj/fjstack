@@ -9,6 +9,8 @@ These rules hold for a new skill and for a change to an existing one. Follow the
 - **Reasons.** Give one only where the rule would be misapplied without it.
 - **Repeats.** What `skills/start/contract.md` says is not said again in a skill.
 - **Cases.** Every skill has a case in `evals/`, named after it. The folder is local and not committed. Write a case's graders before the change, and run it with `claude plugin eval . --case '<skill>-*' --no-publish`.
+  - A principle is proven by a pair of cases, one that reads it through `append_system_prompt` and one that does not, on Haiku and Sonnet. A rule with no effect is cut.
+  - On macOS, git fails inside `claude plugin eval` (anthropics/claude-code#108887): run the cases through `evals/eval.sh`, which takes the same arguments.
 - **Checks.** `claude plugin validate .` passes, and every file a skill points to exists. Skip skill-creator's packaging step and its validator: they reject `disable-model-invocation`, which stays on every skill that has it.
 - **Review.** When a change alters the shape of a reply, show the user one reply in the conversation. No results viewer.
 - **Source.** pstack may be paraphrased, never copied.
