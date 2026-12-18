@@ -11,7 +11,7 @@ Turn a correction into a lasting fix of the skill that caused it. Edit no file u
 
 **Filter.** A finding stays only when it outlives this task, makes the next agent act differently, and has an existing skill to live in. Read that skill first. Never create a skill here.
 
-**Fix.** Prefer a check that fails when the mistake returns: a sentence can be skipped without anything breaking. Otherwise change the description if the skill did not start, or make the smallest change to its text. Write it by the rules of the skill's home: the `CLAUDE.md` at the root of its plugin or project, when there is one. For a fjstack skill that is `${CLAUDE_PLUGIN_ROOT}/CLAUDE.md`. A rule the skill already states and the output broke needs a check, not more words.
+**Fix.** Read `${CLAUDE_PLUGIN_ROOT}/skills/start/principles/encode-lessons-in-structure.md` and apply it. When no check fits, change the description if the skill did not start, or make the smallest change to its text. Write it by the rules of the skill's home: the `CLAUDE.md` at the root of its plugin or project, when there is one. For a fjstack skill that is `${CLAUDE_PLUGIN_ROOT}/CLAUDE.md`.
 
 **Propose.** For each finding: the skill and its file, the user's words quoted, the line as it stands, the line as it would be, and a request to replay as proof. Ask for approval, one finding per question, both lines shown in the question. With no question tool, end with the proposals and wait.
 
