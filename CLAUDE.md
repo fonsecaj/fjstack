@@ -11,6 +11,7 @@ These rules hold for a new skill and for a change to an existing one. Follow the
 - **Cases.** Every skill has a case in `evals/`, named after it. The folder is local and not committed. Write a case's graders before the change, and run it with `claude plugin eval . --case '<skill>-*' --no-publish`.
   - A principle is proven by a pair of cases, one that reads it through `append_system_prompt` and one that does not, on Haiku and Sonnet. A rule with no effect is cut.
   - On macOS, git fails inside `claude plugin eval` (anthropics/claude-code#108887): run the cases through `evals/eval.sh`, which takes the same arguments.
+  - A case whose run makes git worktrees puts the repository's git dir outside `.git`, with `git init --separate-git-dir="$PWD/../repo.git"`: the eval sandbox refuses writes under `.git/worktrees`.
 - **Checks.** `claude plugin validate .` passes, and every file a skill points to exists. Skip skill-creator's packaging step and its validator: they reject `disable-model-invocation`, which stays on every skill that has it.
 - **Review.** When a change alters the shape of a reply, show the user one reply in the conversation. No results viewer.
 - **Source.** pstack may be paraphrased, never copied.
@@ -21,6 +22,6 @@ These rules hold for a new skill and for a change to an existing one. Follow the
 Every commit follows Conventional Commits: `type(scope): subject`.
 
 - **Type.** `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci` or `revert`.
-- **Scope.** The skill or area the change touches: `start`, `graph`, `sharpen`, `tdd`, `blast-radius`, `benchmark-checklist`, `reflect`, `worker`. Leave it out when the change spans several.
+- **Scope.** The skill or area the change touches: `start`, `graph`, `sharpen`, `tdd`, `interrogate`, `blast-radius`, `benchmark-checklist`, `reflect`, `worker`. Leave it out when the change spans several.
 - **Subject.** Lower case first, imperative, no final period. The whole line is 72 characters at most.
 - **Hook.** Run `git config core.hooksPath .githooks` once per clone: the hook refuses any other message.

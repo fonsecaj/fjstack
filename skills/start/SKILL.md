@@ -33,11 +33,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/start/shapes/fan-out.md` before a fan-out or 
 | New logic, or a change in what the code returns, writes or displays | One |
 | Sensitive (security, money, lost data), wide, or relied on by other parts | Two or three |
 
-Each one is a fresh `fjstack:worker` given the goal, the diff, the predicate and this brief:
-
-> Try to make this change fail against its goal. A finding counts only when something you ran shows it: give the command, what it printed, and what the goal calls for instead. Opinions on how the code is written stay out, and so do risks you could not trigger. Finding nothing is an acceptable answer. Ask who finds out first if this change is wrong. When that is anything other than the files it changes, such as a public API, a shared style or token, an exported type or a documented behaviour, or when you cannot tell, follow `${CLAUDE_PLUGIN_ROOT}/skills/blast-radius/SKILL.md`.
-
-Two or three start in one message, each brief opening with its own angle (the goal, security, or regressions and speed), with at least one on the strong model and one on the middle one. Rerun each reported command yourself, give what reproduces to a fresh worker, drop the rest, and run the predicate again.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/interrogate/SKILL.md` and follow it on the diff, with the goal as its intent and the count from the table. In that file, `CLAUDE_PLUGIN_ROOT` is `${CLAUDE_PLUGIN_ROOT}`. Give what it keeps to a fresh worker, then run the predicate again.
 
 **Report.** In the user's language, labels included, with no question or offer after it:
 
