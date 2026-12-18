@@ -7,5 +7,6 @@ Every line that ships traces to evidence from a run. A change that might help is
 3. **Plan the fix.** Give the fix to a worker with a precise scope, and put this line in its brief: read `${CLAUDE_PLUGIN_ROOT}/skills/start/principles/fix-root-causes.md` and apply it.
 4. **Verify.** The original repro passes, on the same surface. A result that is inconclusive, or from another surface, is not a pass: say so. Unit tests show how a branch behaves, not that the bug is gone.
 5. **Commit.** Land the failing repro as its own commit, then the fix. When the bug has no cheap local test, because it would be costly, heavy on integration, or unclear, skip the test and say so.
+6. **Open the pull request.** When the project lets agents open one, read `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/opening-a-pr.md` and follow it.
 
 **Reply.** Add to the report what was broken, the root cause and the fix, with the repro's output pasted failing, then passing.
