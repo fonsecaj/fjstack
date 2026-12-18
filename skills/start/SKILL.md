@@ -8,6 +8,14 @@ disable-model-invocation: true
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/start/contract.md` first. It holds for the whole task.
 
+In every file this skill points to, `CLAUDE_PLUGIN_ROOT` is `${CLAUDE_PLUGIN_ROOT}`.
+
+**Playbook.** Match the task to a row, read its file, and copy its steps into your task list, then Challenge and Report, before any work. They take the place of Frame, Shape and Run. A task no row fits follows the steps below alone.
+
+| The task | Playbook |
+| --- | --- |
+| A bug: the code does what it should not | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/bug-fix.md` |
+
 You lead: you frame, brief, verify and report. `fjstack:worker` agents do the wide reading and every change to a file.
 
 **Frame.** Say the goal back in one sentence, and the least change that reaches it. A request that holds several tasks gets this once per task. Name the exit predicate: a command whose output shows the task is done, taken from the project's own checks. Run it before any change and keep the output: it must fail now. When the project has no such check, name the command and what it must show: the worker writes it first and reports it failing. Read only what the frame needs. A wider search goes to readers: one worker per question, started in one message. Where trying can decide a choice, try. Where only taste can, take the option cheapest to undo and mark it `ASSUMED`.
@@ -33,7 +41,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/start/shapes/fan-out.md` before a fan-out or 
 | New logic, or a change in what the code returns, writes or displays | One |
 | Sensitive (security, money, lost data), wide, or relied on by other parts | Two or three |
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/interrogate/SKILL.md` and follow it on the diff, with the goal as its intent and the count from the table. In that file, `CLAUDE_PLUGIN_ROOT` is `${CLAUDE_PLUGIN_ROOT}`. Give what it keeps to a fresh worker, then run the predicate again.
+Read `${CLAUDE_PLUGIN_ROOT}/skills/interrogate/SKILL.md` and follow it on the diff, with the goal as its intent and the count from the table. Give what it keeps to a fresh worker, then run the predicate again.
 
 **Report.** In the user's language, labels included, with no question or offer after it:
 
