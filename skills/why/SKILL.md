@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Why
 
-Answer why code is the way it is from its record, not from the code. How the code runs is out of scope.
+Answer why code is the way it is from its record, not from the code. How the code runs now goes to `how`.
 
 **Trace.** Read the commits and pull request discussions that introduced the target, then each later change to it. When that trail is thin, read other sources: issues, documentation, linked tickets.
 

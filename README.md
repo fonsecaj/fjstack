@@ -42,6 +42,7 @@ claude plugin install fjstack@fjstack
 | `/fjstack:tdd` | You want a bug fixed behind a test that fails first and stays in the project. |
 | `/fjstack:unslop-prose` | You want the AI tells out of a text written for a person, with its facts kept, in English or French. |
 | `/fjstack:unslop-code` | You want the AI slop out of the code a branch adds before you open it for review, with behavior unchanged. |
+| `/fjstack:how` | You want to know how code works now, or where new code should live, before you change it. |
 | `/fjstack:why` | You want to know why code is the way it is, from its commits and discussions, with inferences marked. |
 | `/fjstack:interrogate` | You want adversaries to break a change or a design, and only the findings a run proves. |
 | `/fjstack:blast-radius` | You want to know what a change breaks outside its own diff, proven by a run. |
