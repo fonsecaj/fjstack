@@ -10,6 +10,7 @@ These rules hold for a new skill and for a change to an existing one. Follow the
 - **Repeats.** What `skills/start/contract.md` says is not said again in a skill.
 - **Cases.** Every skill has a case in `evals/`, named after it. The folder is local and not committed. Write a case's graders before the change, and run it with `claude plugin eval . --case '<skill>-*' --no-publish`.
   - A principle is proven by a pair of cases, one that reads it through `append_system_prompt` and one that does not, on Haiku and Sonnet. A rule with no effect is cut.
+  - A playbook reaches another file only through a line the lead acts on, or puts in a worker brief: a bare pointer is not read. Such a line stays when a case through `start` shows the file read and an effect.
   - On macOS, git fails inside `claude plugin eval` (anthropics/claude-code#108887): run the cases through `evals/eval.sh`, which takes the same arguments.
   - A case whose run makes git worktrees puts the repository's git dir outside `.git`, with `git init --separate-git-dir="$PWD/../repo.git"`: the eval sandbox refuses writes under `.git/worktrees`.
 - **Checks.** `claude plugin validate .` passes, and every file a skill points to exists. Skip skill-creator's packaging step and its validator: they reject `disable-model-invocation`, which stays on every skill that has it.
