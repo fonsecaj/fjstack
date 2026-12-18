@@ -22,6 +22,6 @@ These rules hold for a new skill and for a change to an existing one. Follow the
 Every commit follows Conventional Commits: `type(scope): subject`.
 
 - **Type.** `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci` or `revert`.
-- **Scope.** The skill or area the change touches: `start`, `graph`, `sharpen`, `tdd`, `architect`, `interrogate`, `blast-radius`, `benchmark-checklist`, `reflect`, `worker`. Leave it out when the change spans several.
+- **Scope.** The skill or area the change touches: `start`, `graph`, `sharpen`, `tdd`, `architect`, `interrogate`, `why`, `blast-radius`, `benchmark-checklist`, `reflect`, `worker`. Leave it out when the change spans several.
 - **Subject.** Lower case first, imperative, no final period. The whole line is 72 characters at most.
 - **Hook.** Run `git config core.hooksPath .githooks` once per clone: the hook refuses any other message.
