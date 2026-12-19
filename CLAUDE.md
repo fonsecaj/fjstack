@@ -7,6 +7,7 @@ Follow `skills/start/playbooks/authoring-a-skill.md`. In this repository, these 
   - A principle is proven by a pair of cases, one that reads it through `append_system_prompt` and one that does not, on Haiku and Sonnet. A rule with no effect is cut.
   - A playbook reaches another file only through a line the lead acts on, or puts in a worker brief: a bare pointer is not read. Such a line stays when a case through `start` shows the file read and an effect.
   - On macOS, git fails inside `claude plugin eval` (anthropics/claude-code#108887): run the cases through `evals/eval.sh`, which takes the same arguments.
+  - `evals/eval.sh` runs every worker on the case's model, whatever model the lead asks for. Compare scores only between runs taken through it.
   - A case whose run makes git worktrees puts the repository's git dir outside `.git`, with `git init --separate-git-dir="$PWD/../repo.git"`: the eval sandbox refuses writes under `.git/worktrees`.
 - **Checks.** `claude plugin validate .` passes, and every file a skill points to exists. Skip skill-creator's packaging step and its validator: they reject `disable-model-invocation`, which stays on every skill that has it.
 - **Review.** When a change alters the shape of a reply, show the user one reply in the conversation. No results viewer.
