@@ -10,6 +10,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/start/contract.md` first. It holds for the wh
 
 In every file this skill points to, `CLAUDE_PLUGIN_ROOT` is `${CLAUDE_PLUGIN_ROOT}`.
 
+**Size.** Before any other step, count the tasks the request holds. More than three: read `${CLAUDE_PLUGIN_ROOT}/skills/graph/SKILL.md` and follow it, then end your turn with its reply. No worker starts before the user's go. On the go, run each task through its playbook.
+
 **Playbook.** Match the task to a row and read its file before any work. Its numbered steps replace Frame, Shape and Run: run them in order, each finished before the next, and skip none because the loop below would go another way. What a step says to write, write before the next step starts. Then Challenge and Report. A task no row fits follows the steps below alone.
 
 | The task | Playbook |
