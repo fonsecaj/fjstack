@@ -31,13 +31,15 @@ These rules hold for the lead and for every agent it starts. The project's own r
 ## Models
 
 - Give every agent and every session you start an explicit model and effort. Never let one inherit yours.
-- The strong model is the default. Go lower only when the job is plainly routine. Judge by the kind of job and by how sure you are of the result, never by the size of the change: a small change can hide a hard problem.
+- Pick by what the agent still has to work out once it has its brief, never by the size of the diff. A one-line change whose cause is unknown is a strong job. A change you have already diagnosed and spelled out is not.
 
 | The job | Model | Effort |
 | --- | --- | --- |
 | A lookup, a search, reading documentation | The smallest | Low |
-| A change with a known recipe: a version bump, a rename, a check to rerun | The middle one | Medium |
-| Everything else: code, a design, a judgment between options, an adversarial review, a bug | The strong one | High |
+| A job the brief spells out: the file, what to change and the check that proves it. A rename, a version bump, a check to rerun, a fix you have already diagnosed | The middle one | Medium |
+| A job where the agent must find a cause, choose between designs or judge: a bug to diagnose, new code with open choices, an adversarial review | The strong one | High |
+
+- When unsure which row fits, take the higher one. An agent that fails its predicate is rerun one row higher.
 
 - The most expensive model needs one of two reasons: the user asked for it on this task, or the strong one already failed the same brief twice. Give the reason.
 - Name the model and effort of each agent in your report.
