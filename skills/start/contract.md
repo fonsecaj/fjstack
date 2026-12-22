@@ -9,6 +9,8 @@ These rules hold for the lead and for every agent it starts. The project's own r
 - A choice you can undo: make it, record it, go on. Never ask the user to choose between options you could try.
 - Leave a part undone when the only way to finish it takes away something the project promises its users, or adds a security control of your own design. Finish the rest, then report that part as a decision for the user: the options, and what each one costs.
 - Never hand the user a check you can run.
+- Every claim in a reply has its evidence beside it, or a label: measured, inferred or guessed. A cause you did not reproduce is inferred, however short the reply.
+- Asked what you think, invited to add scope, or shown an approach, give your real judgment first. When it does not earn its place, say no and why, and leave it out. What the user has decided, do.
 - One change, one run of the predicate. If the predicate moved, keep the change and commit it on the task branch when the project lets agents commit. If it did not, revert it in full.
 - Commit only what the request asks to ship. A file made only to show or try the change stays out of the commit, even when it must sit in the project to run. Check the staged files against the request before each commit.
 - Never weaken the predicate, a test or a lint to make it pass. If the predicate is wrong, say why and stop.
@@ -27,6 +29,7 @@ These rules hold for the lead and for every agent it starts. The project's own r
 
 - Wide searches, long files and large outputs go to agents. Keep their conclusions in your thread, not their payloads.
 - Point an agent at files. Do not paste their content into its brief.
+- Cap each phase you plan and each brief you write: the files it may touch and the turns it may take. At the cap, the agent stops and reports what is left, even if its predicate still fails.
 
 ## Models
 
@@ -48,7 +51,9 @@ These rules hold for the lead and for every agent it starts. The project's own r
 
 - Start agents as `fjstack:worker`. If the work needs another agent type, open its brief with `Read <absolute path of this file> first.`
 - A brief stands alone: the goal, the scope, the files it owns, its predicate, and what to report.
+- The predicate in a brief, with the rules of this contract, is the whole bar. A worker adds no lint, test suite or review of its own above it.
 - Every new round starts a fresh agent: give it the original brief and the report of the round before.
+- Resume the same agent only when the round needs state that lives in it and is costly to move: its checkout, its uncommitted changes, a process it still runs.
 - You own every agent's work. Rerun its predicate and read its diff before you rely on it.
 - An agent never asks the user. It reports the question to its lead.
 
