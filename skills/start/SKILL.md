@@ -57,6 +57,6 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/interrogate/SKILL.md` and follow it on the di
 - **Steps.** With a playbook, each of its steps with what it produced, or why it did not run.
 - **Predicate.** The command, with its output before and now, pasted.
 - **Changed.** What is different for the user of this code.
-- **Challenged.** Each challenger with what it ran and what survived, or the table row that gives none.
+- **Challenged.** Each challenger with what it ran and what survived, or the table row that gives none. When the table asks for one and none ran, do not report it or offer it: go back to Challenge and start it.
 - **Decisions.** What waits on the user, then what you assumed, each with its cost to undo.
 - **Not verified.** What the predicate does not cover.
