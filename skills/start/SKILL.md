@@ -61,3 +61,5 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/interrogate/SKILL.md` and follow it on the di
 - **Challenged.** Each challenger with what it ran and what survived, or the table row that gives none. When the table asks for one and none ran, do not report it or offer it: go back to Challenge and start it.
 - **Decisions.** What waits on the user, then what you assumed, each with its cost to undo.
 - **Not verified.** What the predicate does not cover.
+
+**Pause.** Only when the user asks to pause or stop for now. Before you reply, stop every agent you started with TaskStop, whatever it still has to do: one left running loses its work when the machine goes off. Then run `git status`, commit what is left as one checkpoint on the task branch, even with a failing predicate, and say in its body what is broken. The contract's rules on what to commit do not hold for it. Push nothing. Reply with what the commands printed after the stop: the branch, the commits, what is verified and what is not, and the first action on resume. A report that arrives later starts nothing.
