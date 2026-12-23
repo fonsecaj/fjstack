@@ -84,7 +84,7 @@ type Guest = z.infer<typeof guest>;
 const readGuest = (input: unknown): Guest => guest.parse(input);
 ```
 
-## No unchecked `as`
+## No casts
 
 ```ts
 // Don't
@@ -92,6 +92,21 @@ const loadLoose = (body: string) => JSON.parse(body) as Guest;
 
 // Do
 const load = (body: string) => readGuest(JSON.parse(body));
+```
+
+With no schema library, `in` narrows an object of unknown shape one key at a time, as in `port` above. The other usual cases:
+
+```ts
+// One value among a known set: `find` returns the typed member
+const SIZES = ["small", "large"] as const;
+type Size = (typeof SIZES)[number];
+const parseSize = (input: unknown): Size | undefined => SIZES.find((size) => size === input);
+
+// The keys of a type, where `Object.keys` gives `string[]`
+const FIELDS = ["email", "role"] as const satisfies readonly (keyof Guest)[];
+
+// An object filled in a loop: write its first value in full
+const seats: Record<Size, string[]> = { small: [], large: [] };
 ```
 
 To take an `as` out of existing code, find what the compiler lacks: a tag on the union, a source type that is too wide, or a parse where the data enters.

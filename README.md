@@ -49,7 +49,7 @@ claude plugin install fjstack@fjstack
 | `/fjstack:blast-radius` | You want to know what a change breaks outside its own diff, proven by a run. |
 | `/fjstack:benchmark-checklist` | You have a performance number and want it vetted before you report it or act on it. |
 | `/fjstack:no-prose` | You want the text written for agents in a repository cut down: each rule a check can enforce becomes that check, and what restates the code goes. |
-| `/fjstack:typescript-best-practices` | You want the TypeScript rules in the conversation. A hook already adds them when an agent works on a `.ts` or `.tsx` file. |
+| `/fjstack:typescript-best-practices` | You want the TypeScript rules in the conversation. An agent also loads them by itself before it edits a `.ts` or `.tsx` file. |
 | `/fjstack:reflect` | A skill did not do what you wanted, and you want the fix to last. It also starts on its own when you correct how a skill behaved. |
 
 ```text
