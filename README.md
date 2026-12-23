@@ -52,6 +52,7 @@ claude plugin install fjstack@fjstack
 | `/fjstack:typescript-best-practices` | You want the TypeScript rules in the conversation. An agent also loads them by itself before it edits a `.ts` or `.tsx` file. |
 | `/fjstack:wassup` | You come back to a conversation and want to know what changed since your last message, and which calls wait on you. |
 | `/fjstack:reframe` | You are building something and lack the words an expert would use for it. |
+| `/fjstack:recall` | You start or resume work on a topic and want where it stands, from your past sessions and the repository. |
 | `/fjstack:reflect` | A skill did not do what you wanted, and you want the fix to last. It also starts on its own when you correct how a skill behaved. |
 
 ```text
