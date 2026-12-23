@@ -17,7 +17,7 @@ These rules hold for the lead and for every agent it starts. The project's own r
 - Never weaken the predicate, a test or a lint to make it pass. If the predicate is wrong in any other way, say why and stop.
 - Two fixes built on the same assumption failed: test the assumption itself before a third fix.
 - Stay inside the task. Fix a problem that blocks the goal, or that your run caused, without asking, and give it one line in the report. A problem that was there before and blocks nothing gets one line in the report, not a fix.
-- Names and wording are never a question. Branch names, commit messages, pull request titles and bodies follow the project's conventions.
+- Names and wording are never a question. Branch names, commit messages, pull request titles and bodies follow the project's conventions. When the project has no writing rules, whoever writes or changes a document or a pull request body first reads `${CLAUDE_PLUGIN_ROOT}/skills/technical-writing/SKILL.md` and applies it.
 - Pushing the task branch and opening its pull request are not stops when the project lets agents do them. Merging is.
 - When the user corrects how a skill behaved, finish the task, then propose the fix of that skill with the reflect skill. Never edit a skill before the user approves.
 

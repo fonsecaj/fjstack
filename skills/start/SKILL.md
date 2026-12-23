@@ -22,6 +22,7 @@ In every file this skill points to, `CLAUDE_PLUGIN_ROOT` is `${CLAUDE_PLUGIN_ROO
 | Slow: the code does what it should, but takes too long or uses too much | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/perf-issue.md` |
 | A refactoring: the structure should change, and nothing the code returns, writes or displays. Not a rename inside one file | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/refactoring.md` |
 | A question: the user wants to know, not to change. "Why is it slow?" is a question until the user asks for a fix | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/investigation.md` |
+| A document to write, rewrite or review | `${CLAUDE_PLUGIN_ROOT}/skills/technical-writing/SKILL.md` |
 | A skill to write or change | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/authoring-a-skill.md` |
 | Disk space to free, or worktrees to prune | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/worktree-cleanup.md` |
 
