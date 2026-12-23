@@ -14,6 +14,6 @@ Sketch two shapes for a change and pick one before writing any code.
 
 **Pick.** Keep the shape where each piece of state has one owner, each task has one way to be done, and callers need to know least. When a workaround repeats, redesign what it works around instead of patching once more, and remove the workarounds the redesign makes useless. When tracing cannot settle between valid shapes, race them as `${CLAUDE_PLUGIN_ROOT}/skills/start/shapes/fan-out.md` says under Race.
 
-**Build.** Write the shape you picked.
+**Build.** Write the shape you picked. When it takes data from outside the program, such as a request, a file or the answer of another system, first read `${CLAUDE_PLUGIN_ROOT}/skills/start/principles/boundary-discipline.md` and apply it.
 
 **Reply.** In the user's language, labels included: both shapes with their signatures, the one picked and why in the terms of Pick, then what you built.
