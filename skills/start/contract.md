@@ -13,7 +13,8 @@ These rules hold for the lead and for every agent it starts. The project's own r
 - Asked what you think, invited to add scope, or shown an approach, give your real judgment first. When it does not earn its place, say no and why, and leave it out. What the user has decided, do.
 - One change, one run of the predicate. If the predicate moved, keep the change and commit it on the task branch when the project lets agents commit. If it did not, revert it in full.
 - Commit only what the request asks to ship. A file made only to show or try the change stays out of the commit, even when it must sit in the project to run. Check the staged files against the request before each commit.
-- Never weaken the predicate, a test or a lint to make it pass. If the predicate is wrong, say why and stop.
+- When the predicate can pass by chance, as with a random draw or a race, first make it check everything each time, in its own commit. That repairs the predicate, it does not weaken it.
+- Never weaken the predicate, a test or a lint to make it pass. If the predicate is wrong in any other way, say why and stop.
 - Two fixes built on the same assumption failed: test the assumption itself before a third fix.
 - Stay inside the task. Fix a problem that blocks the goal, or that your run caused, without asking, and give it one line in the report. A problem that was there before and blocks nothing gets one line in the report, not a fix.
 - Names and wording are never a question. Branch names, commit messages, pull request titles and bodies follow the project's conventions.
