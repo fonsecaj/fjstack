@@ -10,7 +10,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/start/contract.md` first. It holds for the wh
 
 In every file this skill points to, `CLAUDE_PLUGIN_ROOT` is `${CLAUDE_PLUGIN_ROOT}`.
 
-**Size.** Before any other step, count the tasks the request holds. More than three: read `${CLAUDE_PLUGIN_ROOT}/skills/graph/SKILL.md` and follow it, then end your turn with its reply. No worker starts before the user's go. On the go, run each task through its playbook.
+**Size.** Before any other step, count the tasks the request holds. More than three: read `${CLAUDE_PLUGIN_ROOT}/skills/graph/SKILL.md` and follow it, then end your turn with its reply. No worker starts before the user's go. On the go, run each task through its playbook. One plan to write, for a change in several pull requests, counts as one task.
 
 **Playbook.** Match the task to a row and read its file before any work. Its numbered steps replace Frame, Shape and Run: run them in order, each finished before the next, and skip none because the loop below would go another way. What a step says to write, write before the next step starts. Then Challenge and Report. A task no row fits follows the steps below alone.
 
@@ -23,6 +23,7 @@ In every file this skill points to, `CLAUDE_PLUGIN_ROOT` is `${CLAUDE_PLUGIN_ROO
 | A refactoring: the structure should change, and nothing the code returns, writes or displays. Not a rename inside one file | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/refactoring.md` |
 | A question: the user wants to know, not to change. "Why is it slow?" is a question until the user asks for a fix | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/investigation.md` |
 | A document to write, rewrite or review | `${CLAUDE_PLUGIN_ROOT}/skills/technical-writing/SKILL.md` |
+| A plan: a change to deliver in several pull requests, built later or by other sessions | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/multi-phase-plan.md` |
 | A skill to write or change | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/authoring-a-skill.md` |
 | Disk space to free, or worktrees to prune | `${CLAUDE_PLUGIN_ROOT}/skills/start/playbooks/worktree-cleanup.md` |
 
